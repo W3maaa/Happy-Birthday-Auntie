@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For My Favourite Auntie 💐</title>
+  <meta name="description" content="A small, elegant digital gift – from me to you, Auntie Nduku." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf7f5;
+      --ink: #1b1b1b;
+      --sub: #5f5f5f;
+      --brand: #b67adb; /* soft lavender */
+      --accent: #ffdca8; /* peach */
+      --card: #ffffff;
+      --ring: rgba(182,122,219,.35);
+      --pink: #f1c2d4;
+      --cream: #f9f3f0;
+    }
+    
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(1200px 800px at 80% -10%, var(--accent) 0%, transparent 40%),
+                  radial-gradient(900px 600px at -10% 110%, #e6d8ff 0%, transparent 45%),
+                  var(--bg);
+      min-height: 100vh;
+    }
+    
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 28px; }
+    
+    header {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    
+    .badge {
+      font-size: .85rem;
+      color: #6b5a72;
+      background: #fff;
+      border: 1px solid #eadff3;
+      padding: 6px 10px;
+      border-radius: 999px;
+      box-shadow: 0 1px 0 rgba(0,0,0,.04);
+    }
+    
+    .page {
+      display: none;
+      animation: fadeIn 0.5s ease-out;
+    }
+    
+    .page.active {
+      display: block;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* GREETING PAGE STYLES */
+    .hero-card {
+      background: var(--card);
+      border: 1px solid #efe7f7;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(143,90,188,.08);
+      padding: 40px;
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.9);
+    }
+    
+    .hero-card:after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 26px;
+      pointer-events: none;
+      box-shadow: 0 0 0 6px var(--ring) inset;
+    }
+    
+    h1 {
+      font-family: "Playfair Display", serif;
+      line-height: 1.1;
+      margin: 0 0 20px;
+      font-size: clamp(28px, 5vw, 46px);
+      color: var(--ink);
+    }
+    
+    .lead {
+      color: var(--sub);
+      margin: 0 0 30px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+    
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 999px;
+      padding: 16px 32px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--brand);
+      color: #fff;
+      transition: transform .2s ease, box-shadow .3s ease;
+      font-size: 1.1rem;
+      margin: 10px;
+    }
+    
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px rgba(182,122,219,.3);
+    }
+    
+    .btn.back {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid #e9e0f2;
+    }
+    
+    .sig {
+      font-family: "Playfair Display", serif;
+      font-weight: 600;
+      margin-top: 20px;
+      color: var(--sub);
+    }
+    
+    /* FLOATING PETALS */
+    .petal {
+      position: fixed;
+      top: -20px;
+      width: 12px;
+      height: 16px;
+      background: linear-gradient(45deg, var(--brand), var(--pink));
+      border-radius: 50% 80% 50% 80%;
+      opacity: 0.8;
+      pointer-events: none;
+      animation: petalFall linear forwards;
+      z-index: 1;
+      filter: blur(0.5px);
+    }
+    
+    @keyframes petalFall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    
+    /* CELEBRATION PAGE STYLES */
+    .celebration-bg {
+      background: radial-gradient(circle at 30% 20%, #fff9e6 0%, transparent 50%),
+                  radial-gradient(circle at 70% 80%, #f0e6ff 0%, transparent 50%),
+                  linear-gradient(135deg, #fef7f0 0%, #f8f0ff 100%);
+    }
+    
+    .celebration-content {
+      text-align: center;
+      padding: 40px 0;
+    }
+    
+    .celebration-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(32px, 6vw, 52px);
+      margin: 0 0 20px;
+      color: var(--ink);
+    }
+    
+    .celebration-subtitle {
+      font-size: 1.2rem;
+      color: var(--sub);
+      margin-bottom: 40px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    /* CAKE STYLES */
+    .cake-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 40px 0;
+      position: relative;
+    }
+    
+    .candles-container {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 8px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.5s ease;
+    }
+    
+    .candles-container.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .candle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .candle-flame {
+      width: 8px;
+      height: 12px;
+      background: radial-gradient(circle, #ffeb3b 30%, #ff9800 70%);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      margin-bottom: 2px;
+      opacity: 0;
+      animation: flameFlicker 1.5s ease-in-out infinite alternate;
+      box-shadow: 0 0 8px #ffeb3b, 0 0 15px #ff9800;
+    }
+    
+    .candle-flame.lit {
+      opacity: 1;
+    }
+    
+    @keyframes flameFlicker {
+      0% { transform: scale(1) rotate(-1deg); }
+      100% { transform: scale(1.1) rotate(1deg); }
+    }
+    
+    .candle-stick {
+      width: 6px;
+      height: 25px;
+      background: linear-gradient(to bottom, #fff3cd, #ffd700);
+      border-radius: 3px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .cake-layers {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      position: relative;
+    }
+    
+    .cake-layer {
+      border-radius: 12px;
+      margin-bottom: -3px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transform: translateY(-300px);
+      opacity: 0;
+      animation: cakeDrop 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+    }
+    
+    @keyframes cakeDrop {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    
+    .cake-base {
+      width: 280px;
+      height: 16px;
+      background: linear-gradient(to right, #d4b08a, #c49e73);
+      border-radius: 50px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      margin-top: 8px;
+    }
+    
+    /* CONFETTI */
+    .confetti {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      animation: confettiFall 3s linear forwards;
+      z-index: 100;
+      pointer-events: none;
+    }
+    
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+    
+    .quote {
+      font-family: "Playfair Display", serif;
+      font-size: 1.3rem;
+      line-height: 1.6;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid #eee;
+      padding: 30px;
+      border-radius: 18px;
+      margin: 40px auto;
+      max-width: 700px;
+      font-style: italic;
+      color: var(--ink);
+    }
+    
+    footer {
+      margin: 40px 0 20px;
+      color: var(--sub);
+      font-size: .9rem;
+      text-align: center;
+    }
+    
+    @media (max-width: 600px) {
+      .wrap { padding: 20px; }
+      .hero-card { padding: 30px 20px; }
+      .candles-container { gap: 8px; }
+      header { gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">Made with love • <span id="year"></span></span>
+      <span class="badge">For Auntie Nduku</span>
+    </header>
+
+    <!-- GREETING PAGE -->
+    <div id="greetingPage" class="page active">
+      <div class="hero-card">
+        <h1>To My Favourite Auntie 💜</h1>
+        <p class="lead">You are warmth, wisdom, and that gentle push I never knew I needed. Thank you for always showing up for me softly in care and always with love. You’ve shaped my life in ways words can barely hold, turning ordinary days into cherished memories. I’m endlessly grateful for you, Auntie.</p>
+        <button class="btn" id="celebrateBtn">Celebrate ✨</button>
+        <p class="sig">With love, Collins</p>
+      </div>
+      
+      <footer>
+        Made just for Auntie Nduku. If you're reading this, smile you're deeply loved.
+      </footer>
+    </div>
+
+    <!-- CELEBRATION PAGE -->
+    <div id="celebrationPage" class="page celebration-bg">
+      <div class="celebration-content">
+        <h1 class="celebration-title">Happy Birthday, Auntie Nduku! 🎂</h1>
+        <p class="celebration-subtitle">May your days be filled with joy, laughter, and all the love you've given us.</p>
+        
+        <button class="btn back" id="backBtn">← Back to Message</button>
+        
+        <div class="cake-container">
+          <!-- Candles -->
+          <div class="candles-container" id="candles">
+            <div class="candle">
+              <div class="candle-flame"></div>
+              <div class="candle-stick"></div>
+            </div>
+            <div class="candle">
+              <div class="candle-flame"></div>
+              <div class="candle-stick"></div>
+            </div>
+            <div class="candle">
+              <div class="candle-flame"></div>
+              <div class="candle-stick"></div>
+            </div>
+            <div class="candle">
+              <div class="candle-flame"></div>
+              <div class="candle-stick"></div>
+            </div>
+            <div class="candle">
+              <div class="candle-flame"></div>
+              <div class="candle-stick"></div>
+            </div>
+          </div>
+          
+          <!-- Cake -->
+          <div class="cake-layers" id="cakeLayers"></div>
+          <div class="cake-base"></div>
+        </div>
+        
+        <div class="quote">
+          "In every season, you've been my safe place. May God keep you joyful, healthy, and endlessly celebrated."
+        </div>
+      </div>
+      
+      <footer>
+        Made with endless love for the most amazing auntie in the world 💕
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Page navigation
+    const greetingPage = document.getElementById('greetingPage');
+    const celebrationPage = document.getElementById('celebrationPage');
+    const celebrateBtn = document.getElementById('celebrateBtn');
+    const backBtn = document.getElementById('backBtn');
+
+    // Floating petals for greeting page
+    function createPetals() {
+      const numPetals = 15;
+      for (let i = 0; i < numPetals; i++) {
+        setTimeout(() => {
+          const petal = document.createElement('div');
+          petal.className = 'petal';
+          petal.style.left = Math.random() * 100 + 'vw';
+          petal.style.animationDuration = (8 + Math.random() * 6) + 's';
+          petal.style.animationDelay = Math.random() * 2 + 's';
+          document.body.appendChild(petal);
+          
+          setTimeout(() => {
+            if (petal.parentNode) {
+              petal.parentNode.removeChild(petal);
+            }
+          }, 15000);
+        }, i * 400);
+      }
+    }
+
+    // Start petals on load
+    createPetals();
+    
+    // Continue creating petals periodically for greeting page
+    let petalInterval = setInterval(() => {
+      if (greetingPage.classList.contains('active')) {
+        createPetals();
+      }
+    }, 10000);
+
+    // Cake building animation
+    function buildCake() {
+      const cakeLayers = document.getElementById('cakeLayers');
+      const candles = document.getElementById('candles');
+      const cakeColors = [
+        'linear-gradient(45deg, #f8e8ff, #e8d8f5)',
+        'linear-gradient(45deg, #fff2e8, #f5e8d8)',
+        'linear-gradient(45deg, #f0f8ff, #e0e8f5)',
+        'linear-gradient(45deg, #fff8f0, #f5f0e8)',
+        'linear-gradient(45deg, #f8f0ff, #e8e0f5)'
+      ];
+      
+      const cakeSizes = [220, 190, 160, 130, 100];
+      
+      // Clear any existing layers
+      cakeLayers.innerHTML = '';
+      
+      // Build layers one by one
+      cakeSizes.forEach((size, index) => {
+        setTimeout(() => {
+          const layer = document.createElement('div');
+          layer.className = 'cake-layer';
+          layer.style.width = size + 'px';
+          layer.style.height = '35px';
+          layer.style.background = cakeColors[index];
+          layer.style.animationDelay = '0s';
+          cakeLayers.appendChild(layer);
+        }, index * 600);
+      });
+      
+      // Show candles after cake is built
+      setTimeout(() => {
+        candles.classList.add('show');
+        
+        // Light candles one by one
+        const flames = candles.querySelectorAll('.candle-flame');
+        flames.forEach((flame, index) => {
+          setTimeout(() => {
+            flame.classList.add('lit');
+          }, index * 200);
+        });
+        
+        // Start confetti after candles are lit
+        setTimeout(createConfetti, 1000);
+        
+      }, cakeSizes.length * 600 + 400);
+    }
+
+    // Confetti animation
+    function createConfetti() {
+      const colors = ['#b67adb', '#ffdca8', '#e6d8ff', '#ffd1f5', '#f1a9ff', '#ffb3d9', '#d4a5ff'];
+      
+      for (let i = 0; i < 60; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          confetti.style.left = (20 + Math.random() * 60) + '%';
+          confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.animationDelay = Math.random() * 1 + 's';
+          confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+          document.body.appendChild(confetti);
+          
+          setTimeout(() => {
+            if (confetti.parentNode) {
+              confetti.parentNode.removeChild(confetti);
+            }
+          }, 3500);
+        }, i * 80);
+      }
+    }
+
+    // Navigation handlers
+    celebrateBtn.addEventListener('click', () => {
+      greetingPage.classList.remove('active');
+      celebrationPage.classList.add('active');
+      
+      // Clean up petals
+      document.querySelectorAll('.petal').forEach(petal => {
+        if (petal.parentNode) {
+          petal.parentNode.removeChild(petal);
+        }
+      });
+      
+      // Start cake animation
+      setTimeout(buildCake, 300);
+    });
+
+    backBtn.addEventListener('click', () => {
+      celebrationPage.classList.remove('active');
+      greetingPage.classList.add('active');
+      
+      // Clean up confetti
+      document.querySelectorAll('.confetti').forEach(confetti => {
+        if (confetti.parentNode) {
+          confetti.parentNode.removeChild(confetti);
+        }
+      });
+      
+      // Reset cake
+      document.getElementById('cakeLayers').innerHTML = '';
+      document.getElementById('candles').classList.remove('show');
+      document.querySelectorAll('.candle-flame').forEach(flame => {
+        flame.classList.remove('lit');
+      });
+      
+      // Restart petals
+      setTimeout(createPetals, 500);
+    });
+  </script>
+</body>
+</html>
